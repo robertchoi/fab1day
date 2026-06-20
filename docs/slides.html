@@ -296,16 +296,6 @@
     }
     .tree-gap { height: 14px; }
 
-    /* ---------------- Table view ---------------- */
-    .tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--stroke); border-radius: 14px; background: var(--panel-solid); }
-    table.grid { width: 100%; border-collapse: collapse; font-size: .86rem; }
-    table.grid th {
-        background: var(--grad-soft); color: var(--txt-1); font-weight: 700; font-family: var(--font-display);
-        text-align: center; padding: 9px 12px; border-bottom: 2px solid var(--stroke); border-right: 1px solid var(--stroke); position: sticky; top: 0;
-    }
-    table.grid td { padding: 10px 14px; border-bottom: 1px solid var(--stroke); border-right: 1px solid var(--stroke); vertical-align: top; line-height: 1.5; max-width: 420px; }
-    table.grid tr:hover td { background: var(--grad-soft); }
-
     /* ---------------- Inline content ---------------- */
     .imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 12px 0 4px; }
     .imgcard { border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.25); cursor: zoom-in; transition: all .2s; }
@@ -415,10 +405,6 @@
                 <span class="sheet" id="crumbSheet">—</span>
             </div>
             <div class="controls">
-                <button class="pill" id="layoutBtn" onclick="app.toggleLayout()">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>
-                    <span class="label-hide">아웃라인</span>
-                </button>
                 <div class="seg">
                     <button class="on" id="mSlide" onclick="app.setMode('slide')">슬라이드</button>
                     <button id="mReader" onclick="app.setMode('reader')">리더</button>
@@ -475,7 +461,6 @@
             this.sheets = SLIDES_DATA;
             this.si = 0; this.ci = 0;
             this.mode = 'slide';
-            this.layout = 'outline';
             this.el = id => document.getElementById(id);
             this.buildNav();
             this.keys();
@@ -519,10 +504,6 @@
                 n.classList.toggle('active', on);
                 n.classList.toggle('open', on);
             });
-
-            const key = sh.sheetName.toLowerCase();
-            this.layout = ['emulator','index','fpga','vivado'].some(k => key.includes(k)) ? 'table' : 'outline';
-            this.syncLayoutBtn();
 
             this.renderSlide(); this.renderReader();
             this.el('readerScroll').scrollTop = 0;
@@ -615,14 +596,12 @@
             this.el('readerView').classList.toggle('on', m === 'reader');
             if (m === 'reader') this.scrollTo(this.ci);
         }
-        toggleLayout() { this.layout = this.layout === 'outline' ? 'table' : 'outline'; this.syncLayoutBtn(); this.renderSlide(); this.renderReader(); }
-        syncLayoutBtn() { this.el('layoutBtn').querySelector('span').textContent = this.layout === 'outline' ? '아웃라인' : '테이블'; }
 
         /* ---------- body dispatcher ---------- */
         bodyFor(sec, emptyMsg) {
             if (this.sheets[this.si].sheetName === 'History') return this.renderHistory();
             if (!this.hasContent(sec)) return `<p class="empty-note">${emptyMsg}</p>`;
-            return this.layout === 'outline' ? this.tree(sec) : this.table(sec);
+            return this.tree(sec);
         }
 
         /* ---------- bespoke History page (timeline + nav cards) ---------- */
@@ -723,28 +702,6 @@
             return html;
         }
 
-        /* ---------- table ---------- */
-        table(sec) {
-            const rows = sec.rows;
-            if (!rows || !rows.length) return '<p class="empty-note">내용이 없습니다.</p>';
-            let min = Infinity, max = -Infinity;
-            rows.forEach(r => r.forEach(c => { if (c.col < min) min = c.col; if (c.col > max) max = c.col; }));
-            if (min === Infinity) { min = 0; max = 0; }
-            let h = '<div class="tbl-wrap"><table class="grid"><thead><tr>';
-            for (let c = min; c <= max; c++) h += `<th>${this.colLetter(c + 1)}</th>`;
-            h += '</tr></thead><tbody>';
-            rows.forEach(r => {
-                h += '<tr>';
-                for (let c = min; c <= max; c++) {
-                    const cell = r.find(x => x.col === c);
-                    if (cell) { h += '<td>' + this.fmt(cell.val, cell.link) + (cell.images && cell.images.length ? this.images(cell.images) : '') + '</td>'; }
-                    else h += '<td></td>';
-                }
-                h += '</tr>';
-            });
-            return h + '</tbody></table></div>';
-        }
-
         /* ---------- cell formatting ---------- */
         images(list) {
             return '<div class="imgs">' + list.map(f => {
@@ -779,7 +736,6 @@
 
         /* ---------- utils ---------- */
         esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
-        colLetter(n) { let s = '', t = n - 1; while (t >= 0) { s = String.fromCharCode(t % 26 + 65) + s; t = Math.floor(t / 26) - 1; } return s; }
 
         toggleTheme() { document.body.classList.toggle('light'); this.el('themeIco').textContent = document.body.classList.contains('light') ? '🌙' : '☀️'; }
         toggleFull() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
