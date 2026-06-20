@@ -1,0 +1,13 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../../example/src_fpga_basys3/exec2_v2k/FSM.v" \
+"../../../../../../example/src_fpga_basys3/exec2_v2k/SEVEN_SEG.v" \
+"../../../../../../example/src_fpga_basys3/exec2_v2k/counter.v" \
+"../../../../../../example/src_fpga_basys3/exec2_v2k/top_3ips_comb.v" \
+"../../../../../../example/tb_fpga_basys3/TB_top_3ips_comb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

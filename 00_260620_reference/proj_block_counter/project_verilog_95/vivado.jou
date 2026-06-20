@@ -1,0 +1,37 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Jun 10 19:13:28 2026
+# Process ID         : 18028
+# Current directory  : D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent12784 D:\2026_work\26_AI\00_260620\proj_block_counter\project_verilog_95\project_verilog_95.xpr
+# Log file           : D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95/vivado.log
+# Journal file       : D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95\vivado.jou
+# Running On         : DESKTOP-4Q30D0S
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i5-6300HQ CPU @ 2.30GHz
+# CPU Frequency      : 2304 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 4
+# Host memory        : 17091 MB
+# Swap memory        : 2550 MB
+# Total Virtual      : 19641 MB
+# Available Virtual  : 9198 MB
+#-----------------------------------------------------------
+start_gui
+open_project D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95/project_verilog_95.xpr
+update_compile_order -fileset sources_1
+launch_simulation
+open_wave_config D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95/project_verilog_95.sim/tb_block_counter_behav.wcfg
+source tb_block_counter.tcl
+launch_runs impl_1 -to_step write_bitstream -jobs 2
+wait_on_run impl_1
+open_hw_manager
+connect_hw_server -allow_non_jtag
+open_hw_target
+current_hw_device [get_hw_devices xc7a35t_0]
+refresh_hw_device -update_hw_probes false [lindex [get_hw_devices xc7a35t_0] 0]
+close_sim

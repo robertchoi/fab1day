@@ -1,0 +1,16 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/block_counter.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_2bit.v,,block_counter,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_2bit.v,1761982807,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_3bit.v,,counter_2bit,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_3bit.v,1781052676,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_4bit.v,,counter_3bit,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_4bit.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_8bit.v,,counter_4bit,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_8bit.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_gray.v,,counter_8bit,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_gray.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_onehot.v,,counter_gray,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_onehot.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_ring.v,,counter_onehot,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_ring.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_updown.v,,counter_ring,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/counter_updown.v,1775536744,verilog,,D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/sync_sig_gen.v,,counter_updown,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_block_counter/exec0_verilog_95/sync_sig_gen.v,1775536743,verilog,,D:/2026_work/26_AI/00_260620/example/tb_block_counter/tb_block_counter_exec.v,,sync_sig_gen,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/tb_block_counter/tb_block_counter_exec.v,1775536744,verilog,,,,tb_block_counter,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/proj_block_counter/project_verilog_95/project_verilog_95.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,

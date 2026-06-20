@@ -1,0 +1,10 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/FSM95.v,1781069244,verilog,,D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/SEVEN_SEG95.v,,FSM,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/SEVEN_SEG95.v,1781069245,verilog,,D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/counter95.v,,SEVEN_SEG,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/counter95.v,1781069243,verilog,,D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/top_3ips_comb95.v,,counter,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/src_fpga_basys3/exec0_verilog_95/top_3ips_comb95.v,1781069247,verilog,,D:/2026_work/26_AI/00_260620/example/tb_fpga_basys3/TB_top_3ips_comb.v,,top_3ips_comb,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/example/tb_fpga_basys3/TB_top_3ips_comb.v,1780887448,verilog,,,,TB_top_3ips_comb,,,../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef,,,,,
+D:/2026_work/26_AI/00_260620/proj_basys3/project_verilog95/project_verilog95.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,

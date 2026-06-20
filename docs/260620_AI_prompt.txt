@@ -1,0 +1,70 @@
+
+질문1)
+원본 src_block_counter/exec0_verilog_95/counter_2bit에 대한 testbench 를 생성해줘.
+영어 코멘트도 포함하고 verilog로 생성해서 1000ns에서 stop하는 동작으로
+대상 tb_block_counter/tb_counter_2bit.v로 저장.
+dump는 vcd와 fsdb를 받는 task 생성.
+
+질문2)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+영어로 코멘트를 추가해서
+src_block_counter/exec1_verilog_AI_comment/counter_2bit_comment.v로 저장 
+
+질문3)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+verilog2001 형식으로 변환해서
+src_block_counter/exec2_v2k/counter_2bit_v2k.v로 저장
+변환하는동안 verilog 문법에 맞는지 간단한 lint 검증도 해줘
+
+질문4)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+systemverilog 형식으로 변환해서
+src_block_counter/exec3_system_verilog/counter_2bit.sv로 저장
+변환하는동안 verilog 문법에 맞는지 간단한 lint 검증도 해주되 중간에 멈추지말고 결과까지 진행
+
+질문5)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+vhdl 형식으로 변환해서
+src_block_counter/exec4_vhdl/counter_2bit.vhd로 저장
+
+질문6)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+vcs simulator pragma를 이용하여 암호화하되 포트 이름은 암호화에 포함하지 말고
+src_block_counter/exec5_encrypt_vcs/counter_2bit_enc.v로 저장
+
+질문7)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 를
+간단하게 TSMC 5nm 공정의 라이브러리로 
+design_compiler로 합성할 수 있도록 script 작성하여
+src_block_counter/exec6_synth_script/dc_shell.tcl 로 저장
+synopsys fusion_compiler로 합성할 수 있도록 script 작성하여 
+src_block_counter/exec6_synth_script/fc_shell.tcl 로 저장
+
+질문8)
+원본 src_block_counter/exec0_verilog_95/counter_2bit.v 와 tb_block_counter/tb_counter_2bit.v를 이용하여
+VCS simulator로 simulation 할 수 있는 2step의 run_script를 작성하여
+src_block_counter/exec7_sim 아래에 저장
+
+질문9)
+exec0_verilog_95/*.v 파일을 design_compiler로 합성후 gate_count, instance count, max frequency를 보여줄 수 있을까?
+
+------------------------------------------------------------------------
+질문10)
+원본 src_block_counter/exec0_verilog_95 아래의 모든 *.v 파일을 
+systemverilog 형식으로 변환하여 
+src_block_counter/exec3_system_verilog 아래에 *.sv로 저장
+
+질문11)
+원본 src_block_counter/exec0_verilog_95 아래의 모든 *.v 파일을 
+verilog2005 형식으로 변환하여 
+src_block_counter/exec8_all 아래에 *_v2k.v 로 저장
+vhdl 형식으로 변환하여
+src_block_counter/exec8_all 아래에 *.vhd 로 저장
+
+------------------------------------------------------------------------
+질문12)
+원본 src_fpg_basys3/exec2_v2k 아래의 모든 *.v 파일을 
+1. verilog1995 형식으로 변환하여 src_fpga_basys3/exec0_verilog_95 아래에 저장
+2. systemverilog 형식으로 변환하여 src_fpga_basys3/exec3_system_verilog 아래에 저장
+3. vhdl 형식으로 변환하여 src_fpga_basys3/exec4_vhdl 아래에 저장
+4. verilog 형식의 testbench를 만들어서 tb_fpga_basys2/tb_top_2ips_comb.v 로 저장 (100Mhz 클럭기준)

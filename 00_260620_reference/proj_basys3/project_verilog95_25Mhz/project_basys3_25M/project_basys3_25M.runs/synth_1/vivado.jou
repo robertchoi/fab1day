@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Tue Jun 16 16:30:13 2026
+# Process ID         : 8664
+# Current directory  : D:/2026_work/26_AI/00_260620/proj_basys3/project_verilog95_25Mhz/project_basys3_25M/project_basys3_25M.runs/synth_1
+# Command line       : vivado.exe -log top_3ips_comb.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top_3ips_comb.tcl
+# Log file           : D:/2026_work/26_AI/00_260620/proj_basys3/project_verilog95_25Mhz/project_basys3_25M/project_basys3_25M.runs/synth_1/top_3ips_comb.vds
+# Journal file       : D:/2026_work/26_AI/00_260620/proj_basys3/project_verilog95_25Mhz/project_basys3_25M/project_basys3_25M.runs/synth_1\vivado.jou
+# Running On         : DESKTOP-4Q30D0S
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i5-6300HQ CPU @ 2.30GHz
+# CPU Frequency      : 2304 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 4
+# Host memory        : 17091 MB
+# Swap memory        : 2983 MB
+# Total Virtual      : 20075 MB
+# Available Virtual  : 4724 MB
+#-----------------------------------------------------------
+source top_3ips_comb.tcl -notrace

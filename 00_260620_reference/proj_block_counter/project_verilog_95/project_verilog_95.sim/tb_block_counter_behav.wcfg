@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_block_counter_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_block_counter" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="611.001 ns"></ZoomEndTime>
+      <Cursor1Time time="105.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="73"></NameColumnWidth>
+      <ValueColumnWidth column_width="81"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="12" />
+   <wvobject fp_name="/tb_block_counter/sys_clock" type="logic">
+      <obj_property name="ElementShortName">sys_clock</obj_property>
+      <obj_property name="ObjectShortName">sys_clock</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/sys_reset_n" type="logic">
+      <obj_property name="ElementShortName">sys_reset_n</obj_property>
+      <obj_property name="ObjectShortName">sys_reset_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/TM" type="logic">
+      <obj_property name="ElementShortName">TM</obj_property>
+      <obj_property name="ObjectShortName">TM</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/enable" type="logic">
+      <obj_property name="ElementShortName">enable</obj_property>
+      <obj_property name="ObjectShortName">enable</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/updown" type="logic">
+      <obj_property name="ElementShortName">updown</obj_property>
+      <obj_property name="ObjectShortName">updown</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/div_cnt" type="logic">
+      <obj_property name="ElementShortName">div_cnt</obj_property>
+      <obj_property name="ObjectShortName">div_cnt</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_2bit" type="logic">
+      <obj_property name="ElementShortName">o_out_2bit</obj_property>
+      <obj_property name="ObjectShortName">o_out_2bit</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_3bit" type="logic">
+      <obj_property name="ElementShortName">o_out_3bit</obj_property>
+      <obj_property name="ObjectShortName">o_out_3bit</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_4bit" type="logic">
+      <obj_property name="ElementShortName">o_out_4bit</obj_property>
+      <obj_property name="ObjectShortName">o_out_4bit</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_8bit" type="logic">
+      <obj_property name="ElementShortName">o_out_8bit</obj_property>
+      <obj_property name="ObjectShortName">o_out_8bit</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_updown" type="array">
+      <obj_property name="ElementShortName">o_out_updown[3:0]</obj_property>
+      <obj_property name="ObjectShortName">o_out_updown[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_block_counter/u_block_counter/o_out_ring" type="array">
+      <obj_property name="ElementShortName">o_out_ring[7:0]</obj_property>
+      <obj_property name="ObjectShortName">o_out_ring[7:0]</obj_property>
+   </wvobject>
+</wave_config>

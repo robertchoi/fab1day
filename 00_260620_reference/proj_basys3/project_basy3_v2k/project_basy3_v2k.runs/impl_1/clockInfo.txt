@@ -1,0 +1,10 @@
+-------------------------------------
+| Tool Version : Vivado v.2025.2
+| Date         : Wed Jun 10 19:00:39 2026
+| Host         : DESKTOP-4Q30D0S
+| Design       : design_1
+| Device       : xc7a35tl-cpg236-2L-E-
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+

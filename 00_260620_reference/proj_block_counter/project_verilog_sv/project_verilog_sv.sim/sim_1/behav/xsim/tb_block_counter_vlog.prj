@@ -1,0 +1,21 @@
+# compile verilog/system verilog design source files
+sv xil_defaultlib  --include "../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/block_counter.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_2bit.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_3bit.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_4bit.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_8bit.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_gray.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_onehot.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_ring.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/counter_updown.sv" \
+"../../../../../../example/src_block_counter/exec3_system_verilog/sync_sig_gen.sv" \
+
+verilog xil_defaultlib  --include "../../../../../../../../../00_TOOLS/AMDDesignT/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../../example/tb_block_counter/tb_block_counter_exec.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
