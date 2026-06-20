@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor AI를 이용한 코드 개발</title>
+
+    <!-- Fonts: Pretendard for Korean, JetBrains Mono for code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="slides_data.js"></script>
+
+    <style>
+    :root {
+        --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+        --font-display: "Sora", var(--font-sans);
+        --font-mono: "JetBrains Mono", monospace;
+
+        /* Dark theme (default) */
+        --bg-0: #070a12;
+        --bg-1: #0b0f1a;
+        --bg-2: #111727;
+        --panel: rgba(20, 27, 45, 0.72);
+        --panel-solid: #141b2d;
+        --stroke: rgba(255, 255, 255, 0.08);
+        --stroke-strong: rgba(255, 255, 255, 0.14);
+
+        --txt-0: #f4f6fb;
+        --txt-1: #aeb6c8;
+        --txt-2: #6b7488;
+
+        --a1: #6d8bff;   /* indigo */
+        --a2: #b06bff;   /* violet */
+        --a3: #34e0d4;   /* cyan   */
+        --grad: linear-gradient(120deg, #6d8bff 0%, #b06bff 55%, #34e0d4 120%);
+        --grad-soft: linear-gradient(120deg, rgba(109,139,255,.16), rgba(176,107,255,.16));
+
+        --kbd-bg: #1c2438;
+        --kbd-br: #323c58;
+        --code-bg: #05070e;
+
+        --shadow: 0 24px 70px -20px rgba(0,0,0,.7);
+        --sidebar-w: 290px;
+        --toc-w: 250px;
+    }
+
+    body.light {
+        --bg-0: #eef1f8;
+        --bg-1: #f5f7fc;
+        --bg-2: #ffffff;
+        --panel: rgba(255,255,255,0.78);
+        --panel-solid: #ffffff;
+        --stroke: rgba(15,23,42,0.09);
+        --stroke-strong: rgba(15,23,42,0.16);
+
+        --txt-0: #0f1628;
+        --txt-1: #45506a;
+        --txt-2: #8893ab;
+
+        --a1: #4f5fe0;
+        --a2: #9333ea;
+        --a3: #0ea5a0;
+        --grad: linear-gradient(120deg, #4f5fe0 0%, #9333ea 55%, #0ea5a0 120%);
+        --grad-soft: linear-gradient(120deg, rgba(79,95,224,.10), rgba(147,51,234,.10));
+
+        --kbd-bg: #eef1f8;
+        --kbd-br: #cdd5e6;
+        --code-bg: #0d1322;
+
+        --shadow: 0 24px 60px -24px rgba(50,70,120,.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: var(--font-sans);
+        color: var(--txt-0);
+        background: var(--bg-0);
+        overflow: hidden;
+        display: flex;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+    }
+
+    /* Animated ambient background */
+    #aura { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    #aura span {
+        position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55;
+        animation: drift 26s ease-in-out infinite;
+    }
+    #aura .b1 { width: 46vw; height: 46vw; left: -8vw; top: -10vw; background: radial-gradient(circle, #6d8bff, transparent 65%); }
+    #aura .b2 { width: 40vw; height: 40vw; right: -6vw; top: 18vh; background: radial-gradient(circle, #b06bff, transparent 65%); animation-delay: -8s; }
+    #aura .b3 { width: 34vw; height: 34vw; left: 28vw; bottom: -14vw; background: radial-gradient(circle, #34e0d4, transparent 65%); animation-delay: -16s; opacity: .4; }
+    body.light #aura span { opacity: .28; }
+    @keyframes drift {
+        0%,100% { transform: translate(0,0) scale(1); }
+        33% { transform: translate(4vw,3vh) scale(1.08); }
+        66% { transform: translate(-3vw,-2vh) scale(.95); }
+    }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--stroke-strong); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--txt-2); }
+
+    /* ---------------- Sidebar ---------------- */
+    #sidebar {
+        width: var(--sidebar-w); flex-shrink: 0; height: 100%;
+        background: linear-gradient(180deg, rgba(11,15,26,.92), rgba(7,10,18,.96));
+        border-right: 1px solid var(--stroke);
+        display: flex; flex-direction: column; z-index: 5;
+        backdrop-filter: blur(20px);
+    }
+    body.light #sidebar { background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(245,247,252,.9)); }
+
+    .brand { padding: 26px 24px 22px; border-bottom: 1px solid var(--stroke); }
+    .brand-badge {
+        display: inline-flex; align-items: center; gap: 8px; font-size: .68rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--txt-2);
+        padding: 5px 10px; border: 1px solid var(--stroke); border-radius: 999px; margin-bottom: 14px;
+    }
+    .brand-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px var(--a2); }
+    .brand-title {
+        font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; line-height: 1.25;
+        background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { margin-top: 6px; font-size: .8rem; color: var(--txt-2); font-weight: 500; }
+
+    .nav { flex: 1; overflow-y: auto; padding: 14px 12px 20px; }
+    .nav-item { border-radius: 12px; margin-bottom: 3px; }
+    .nav-head {
+        display: flex; align-items: center; gap: 12px; padding: 11px 14px; cursor: pointer;
+        border-radius: 12px; color: var(--txt-1); font-weight: 600; font-size: .92rem;
+        transition: background .18s, color .18s;
+    }
+    .nav-head:hover { background: var(--grad-soft); color: var(--txt-0); }
+    .nav-item.active > .nav-head {
+        background: var(--grad); color: #fff;
+        box-shadow: 0 10px 26px -8px rgba(109,139,255,.6);
+    }
+    .nav-num {
+        width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px;
+        display: grid; place-items: center; font-family: var(--font-display);
+        font-size: .72rem; font-weight: 700; background: var(--stroke); color: var(--txt-1);
+    }
+    .nav-item.active .nav-num { background: rgba(255,255,255,.22); color: #fff; }
+    .nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-count { font-size: .7rem; opacity: .7; font-variant-numeric: tabular-nums; }
+
+    .nav-sub { list-style: none; overflow: hidden; max-height: 0; transition: max-height .3s ease; padding-left: 38px; }
+    .nav-item.open .nav-sub { max-height: 600px; }
+    .nav-sub li {
+        font-size: .8rem; color: var(--txt-2); padding: 6px 10px; cursor: pointer; border-radius: 8px;
+        border-left: 2px solid var(--stroke); margin: 1px 0 1px 4px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .15s, border-color .15s;
+    }
+    .nav-sub li:hover { color: var(--txt-0); border-left-color: var(--a1); }
+    .nav-sub li.cur { color: var(--a1); border-left-color: var(--a1); font-weight: 600; }
+
+    .side-foot { padding: 16px 24px; border-top: 1px solid var(--stroke); font-size: .72rem; color: var(--txt-2); }
+    .side-foot b { color: var(--txt-1); font-weight: 600; }
+
+    /* ---------------- Main ---------------- */
+    #main { flex: 1; height: 100%; display: flex; flex-direction: column; position: relative; z-index: 1; min-width: 0; }
+
+    #topbar {
+        height: 66px; flex-shrink: 0; padding: 0 28px;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid var(--stroke); backdrop-filter: blur(8px);
+    }
+    .crumb { display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--txt-2); min-width: 0; }
+    .crumb .sheet { color: var(--txt-0); font-weight: 700; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .crumb svg { flex-shrink: 0; }
+
+    .controls { display: flex; align-items: center; gap: 10px; }
+    .seg { display: flex; gap: 3px; background: var(--panel); padding: 4px; border-radius: 11px; border: 1px solid var(--stroke); }
+    .seg button {
+        border: 0; background: transparent; color: var(--txt-1); font-weight: 600; font-size: .82rem;
+        padding: 7px 14px; border-radius: 8px; cursor: pointer; font-family: var(--font-sans); transition: all .18s;
+    }
+    .seg button.on { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -6px rgba(109,139,255,.7); }
+    .pill {
+        border: 1px solid var(--stroke); background: var(--panel); color: var(--txt-1);
+        font-weight: 600; font-size: .82rem; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+        display: flex; align-items: center; gap: 8px; font-family: var(--font-sans); transition: all .18s;
+    }
+    .pill:hover { color: var(--txt-0); border-color: var(--stroke-strong); }
+    .ico { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--stroke); background: var(--panel);
+        color: var(--txt-1); cursor: pointer; display: grid; place-items: center; font-size: 1.05rem; transition: all .18s; }
+    .ico:hover { color: var(--txt-0); border-color: var(--stroke-strong); transform: translateY(-1px); }
+
+    #stage { flex: 1; position: relative; overflow: hidden; }
+    .view { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .view.on { opacity: 1; pointer-events: auto; }
+
+    /* ---------------- Slide view ---------------- */
+    #slideView { display: flex; flex-direction: column; padding: 30px 40px 22px; }
+    .deck { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 0; }
+    .card-shell { width: 100%; max-width: 1060px; height: 100%; position: relative; }
+
+    .card {
+        position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden;
+        background: var(--panel); border: 1px solid var(--stroke-strong);
+        box-shadow: var(--shadow); backdrop-filter: blur(22px);
+        display: flex; flex-direction: column; padding: 46px 52px;
+    }
+    .card::before {
+        content: ""; position: absolute; inset: 0; border-radius: 24px; padding: 1px;
+        background: var(--grad);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor; mask-composite: exclude; opacity: .5; pointer-events: none;
+    }
+    .ghost-num {
+        position: absolute; right: 36px; top: 12px; font-family: var(--font-display); font-weight: 800;
+        font-size: 9rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--stroke-strong);
+        opacity: .5; pointer-events: none; user-select: none;
+    }
+    .kicker {
+        display: inline-flex; align-items: center; gap: 9px; font-size: .74rem; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--a2); margin-bottom: 14px;
+    }
+    .kicker .bar { width: 26px; height: 2px; background: var(--grad); border-radius: 2px; }
+    .card-title {
+        font-family: var(--font-display); font-weight: 700; font-size: 2.15rem; line-height: 1.18;
+        letter-spacing: -.01em; margin-bottom: 4px; max-width: 90%;
+    }
+    .title-rule { width: 64px; height: 4px; border-radius: 4px; background: var(--grad); margin: 18px 0 22px; }
+    .card-body { flex: 1; overflow-y: auto; padding-right: 8px; font-size: 1.05rem; }
+
+    .anim { animation: rise .5s cubic-bezier(.18,.9,.28,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px) scale(.99); } to { opacity: 1; transform: none; } }
+
+    .navbtn {
+        position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%;
+        border: 1px solid var(--stroke-strong); background: var(--panel-solid); color: var(--txt-1);
+        cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow); z-index: 6; transition: all .18s;
+    }
+    .navbtn:hover { color: var(--txt-0); transform: translateY(-50%) scale(1.08); border-color: var(--a1); }
+    .navbtn.prev { left: -16px; } .navbtn.next { right: -16px; }
+
+    .deckfoot { height: 46px; flex-shrink: 0; display: flex; align-items: center; gap: 20px; max-width: 1060px; width: 100%; margin: 14px auto 0; }
+    .counter { font-family: var(--font-display); font-weight: 700; font-size: .85rem; color: var(--txt-1); font-variant-numeric: tabular-nums; }
+    .dots { display: flex; gap: 7px; flex: 1; flex-wrap: wrap; align-content: center; max-height: 28px; overflow: hidden; }
+    .dot {
+        width: 9px; height: 9px; border-radius: 50%; background: var(--stroke-strong); cursor: pointer; transition: all .2s;
+    }
+    .dot:hover { background: var(--txt-2); }
+    .dot.on { width: 26px; border-radius: 5px; background: var(--grad); }
+
+    /* ---------------- Reader view ---------------- */
+    #readerView { display: flex; }
+    .reader-scroll { flex: 1; overflow-y: auto; padding: 38px 52px 120px; scroll-behavior: smooth; }
+    .reader-wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+    .r-card {
+        background: var(--panel); border: 1px solid var(--stroke); border-radius: 18px; padding: 32px 36px;
+        box-shadow: var(--shadow); scroll-margin-top: 20px; backdrop-filter: blur(14px);
+    }
+    .r-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--stroke); }
+    .r-idx { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; }
+    .r-title { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.3; }
+
+    #toc { width: var(--toc-w); flex-shrink: 0; border-left: 1px solid var(--stroke); padding: 30px 22px; overflow-y: auto; }
+    .toc-h { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--txt-2); margin-bottom: 16px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a {
+        display: block; font-size: .84rem; color: var(--txt-2); padding: 8px 12px; border-radius: 8px; cursor: pointer;
+        border-left: 2px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all .15s;
+    }
+    .toc-list a:hover { color: var(--txt-0); background: var(--grad-soft); }
+    .toc-list a.on { color: var(--a1); border-left-color: var(--a1); font-weight: 600; }
+
+    /* ---------------- Outline tree ---------------- */
+    .tree { display: flex; flex-direction: column; gap: 2px; }
+    .branch { position: relative; }
+    .node { display: flex; align-items: flex-start; gap: 12px; padding: 7px 10px; border-radius: 10px; transition: background .15s; }
+    .node:hover { background: var(--grad-soft); }
+    .node-mark { flex-shrink: 0; margin-top: .42em; }
+    .node-mark .d0 { width: 9px; height: 9px; border-radius: 3px; background: var(--grad); display: block; }
+    .node-mark .d1 { width: 7px; height: 7px; border-radius: 50%; background: var(--a1); display: block; }
+    .node-mark .d2 { width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid var(--a2); display: block; }
+    .node-mark .d3 { width: 5px; height: 5px; border-radius: 50%; background: var(--txt-2); display: block; }
+    .node-text { flex: 1; line-height: 1.5; color: var(--txt-0); }
+    .lvl0 > .node > .node-text { font-weight: 700; font-size: 1.06rem; }
+    .lvl1 > .node > .node-text { font-weight: 600; }
+    .lvl2 > .node > .node-text { color: var(--txt-1); font-size: .98rem; }
+    .lvl3 > .node > .node-text, .lvl4 > .node > .node-text { color: var(--txt-1); font-size: .94rem; }
+    .children { margin-left: 13px; padding-left: 16px; border-left: 1px solid var(--stroke); display: flex; flex-direction: column; gap: 2px; }
+
+    .detail {
+        display: inline-block; margin: 3px 0 0 8px; padding: 3px 11px; font-size: .85rem; font-weight: 500;
+        color: var(--a1); background: var(--grad-soft); border: 1px solid var(--stroke); border-radius: 8px;
+    }
+    .tree-gap { height: 14px; }
+
+    /* ---------------- Table view ---------------- */
+    .tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--stroke); border-radius: 14px; background: var(--panel-solid); }
+    table.grid { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    table.grid th {
+        background: var(--grad-soft); color: var(--txt-1); font-weight: 700; font-family: var(--font-display);
+        text-align: center; padding: 9px 12px; border-bottom: 2px solid var(--stroke); border-right: 1px solid var(--stroke); position: sticky; top: 0;
+    }
+    table.grid td { padding: 10px 14px; border-bottom: 1px solid var(--stroke); border-right: 1px solid var(--stroke); vertical-align: top; line-height: 1.5; max-width: 420px; }
+    table.grid tr:hover td { background: var(--grad-soft); }
+
+    /* ---------------- Inline content ---------------- */
+    .imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 12px 0 4px; }
+    .imgcard { border: 1px solid var(--stroke); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.25); cursor: zoom-in; transition: all .2s; }
+    .imgcard:hover { transform: translateY(-3px); border-color: var(--a1); box-shadow: 0 14px 30px -12px rgba(109,139,255,.5); }
+    .imgcard img { width: 100%; max-height: 210px; object-fit: contain; display: block; background: #05070e; }
+    .imgcard .cap { padding: 7px 12px; font-size: .72rem; color: var(--txt-1); text-align: center; border-top: 1px solid var(--stroke); }
+
+    a.x-int { color: var(--a2); font-weight: 700; text-decoration: none; border-bottom: 1.5px dashed var(--a2); transition: opacity .15s; }
+    a.x-int:hover { opacity: .7; }
+    a.x-ext { color: var(--a1); font-weight: 500; text-decoration: none; word-break: break-all; border-bottom: 1px solid transparent; }
+    a.x-ext:hover { border-bottom-color: var(--a1); }
+
+    .kbd { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); vertical-align: middle; }
+    .kbd kbd {
+        background: var(--kbd-bg); border: 1px solid var(--kbd-br); border-bottom-width: 2px; color: var(--txt-0);
+        border-radius: 6px; padding: 2px 9px; font-size: .76rem; font-weight: 600;
+    }
+    .kbd .plus { color: var(--txt-2); font-size: .8rem; }
+
+    .code { position: relative; margin: 12px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--stroke); }
+    .code pre { margin: 0; padding: 18px 18px; background: var(--code-bg); color: #cdd6e8; font-family: var(--font-mono); font-size: .82rem; line-height: 1.6; overflow-x: auto; }
+    .code .copy { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #9aa6bf; padding: 4px 11px; border-radius: 7px; font-size: .72rem; cursor: pointer; font-family: var(--font-sans); font-weight: 600; transition: all .15s; }
+    .code .copy:hover { background: var(--a1); color: #fff; border-color: transparent; }
+
+    .empty-note { color: var(--txt-2); font-style: italic; padding: 16px 4px; }
+
+    /* ---------------- History page (custom) ---------------- */
+    .history { display: flex; flex-direction: column; gap: 38px; }
+    .hist-label { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700;
+        font-size: 1.05rem; color: var(--txt-0); margin-bottom: 20px; letter-spacing: -.01em; }
+    .hist-ico { font-size: 1.1rem; filter: saturate(1.1); }
+
+    .timeline { list-style: none; position: relative; margin-left: 8px; padding-left: 28px; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px;
+        background: linear-gradient(var(--a1), var(--a2), var(--a3)); border-radius: 2px; opacity: .55; }
+    .tl-item { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 0; }
+    .tl-node { position: absolute; left: -28px; top: 50%; transform: translateY(-50%); width: 13px; height: 13px;
+        border-radius: 50%; background: var(--bg-1); border: 2px solid var(--a1); box-shadow: 0 0 0 4px rgba(109,139,255,.12); }
+    .tl-now .tl-node { background: var(--grad); border-color: transparent; box-shadow: 0 0 0 5px rgba(176,107,255,.22), 0 0 16px var(--a2); }
+    .tl-date { font-family: var(--font-mono); font-weight: 600; font-size: .92rem; color: var(--a1);
+        background: var(--grad-soft); border: 1px solid var(--stroke); padding: 5px 12px; border-radius: 8px; flex-shrink: 0;
+        font-variant-numeric: tabular-nums; }
+    .tl-desc { font-size: 1.02rem; font-weight: 500; color: var(--txt-0); }
+    .tl-badge { margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        color: #fff; background: var(--grad); padding: 4px 11px; border-radius: 999px; flex-shrink: 0; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .link-card { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 14px; cursor: pointer;
+        background: var(--panel); border: 1px solid var(--stroke); text-decoration: none; color: var(--txt-0);
+        transition: transform .18s, border-color .18s, box-shadow .18s; position: relative; overflow: hidden; }
+    .link-card::after { content: ""; position: absolute; inset: 0; background: var(--grad-soft); opacity: 0; transition: opacity .18s; }
+    .link-card:hover { transform: translateY(-3px); border-color: var(--a1); box-shadow: 0 16px 32px -16px rgba(109,139,255,.55); }
+    .link-card:hover::after { opacity: 1; }
+    .lc-num { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 800; font-size: .9rem;
+        color: transparent; background: var(--grad); -webkit-background-clip: text; background-clip: text; flex-shrink: 0; }
+    .lc-name { position: relative; z-index: 1; font-weight: 600; font-size: .95rem; flex: 1;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lc-arrow { position: relative; z-index: 1; color: var(--txt-2); transition: transform .18s, color .18s; flex-shrink: 0; }
+    .link-card:hover .lc-arrow { color: var(--a1); transform: translateX(3px); }
+
+    /* ---------------- Lightbox ---------------- */
+    #lb { position: fixed; inset: 0; background: rgba(3,5,12,.92); display: grid; place-items: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .25s; backdrop-filter: blur(6px); }
+    #lb.on { opacity: 1; pointer-events: auto; }
+    #lb img { max-width: 92%; max-height: 88%; object-fit: contain; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.6); transform: scale(.94); transition: transform .3s cubic-bezier(.18,.9,.28,1); }
+    #lb.on img { transform: scale(1); }
+    #lb .close { position: absolute; top: 22px; right: 28px; background: none; border: 0; color: #fff; font-size: 2.2rem; cursor: pointer; opacity: .8; }
+    #lb .close:hover { opacity: 1; }
+
+    /* ---------------- Responsive ---------------- */
+    .menu-btn { display: none; }
+    @media (max-width: 1024px) { #toc { display: none; } }
+    @media (max-width: 860px) {
+        #sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform .3s; box-shadow: var(--shadow); }
+        #sidebar.show { transform: none; }
+        .menu-btn { display: grid; }
+        #slideView { padding: 16px; }
+        .card { padding: 28px 24px; border-radius: 18px; }
+        .card-title { font-size: 1.5rem; }
+        .ghost-num { font-size: 5rem; right: 16px; }
+        .navbtn.prev { left: -6px; } .navbtn.next { right: -6px; }
+        .reader-scroll { padding: 22px 18px 90px; }
+        .controls .label-hide { display: none; }
+    }
+    </style>
+</head>
+<body>
+    <div id="aura"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+        <div class="brand">
+            <span class="brand-badge"><span class="dot"></span> Cursor AI Workshop</span>
+            <div class="brand-title">커서 AI로<br>코드 개발하기</div>
+            <div class="brand-sub">RTL · FPGA · Emulator 실무 가이드</div>
+        </div>
+        <nav class="nav" id="nav"></nav>
+        <div class="side-foot"><b>2026 · Antigravity</b><div style="margin-top:3px;">Pair Programming Deck</div></div>
+    </aside>
+
+    <!-- Main -->
+    <main id="main">
+        <header id="topbar">
+            <div class="crumb">
+                <button class="ico menu-btn" onclick="app.toggleSidebar()">☰</button>
+                <span>Deck</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                <span class="sheet" id="crumbSheet">—</span>
+            </div>
+            <div class="controls">
+                <button class="pill" id="layoutBtn" onclick="app.toggleLayout()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>
+                    <span class="label-hide">아웃라인</span>
+                </button>
+                <div class="seg">
+                    <button class="on" id="mSlide" onclick="app.setMode('slide')">슬라이드</button>
+                    <button id="mReader" onclick="app.setMode('reader')">리더</button>
+                </div>
+                <button class="ico" onclick="app.toggleTheme()" title="테마"><span id="themeIco">☀️</span></button>
+                <button class="ico" onclick="app.toggleFull()" title="전체화면">⛶</button>
+            </div>
+        </header>
+
+        <div id="stage">
+            <!-- Slide -->
+            <section class="view on" id="slideView">
+                <div class="deck">
+                    <button class="navbtn prev" onclick="app.prev()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <div class="card-shell">
+                        <article class="card" id="card">
+                            <div class="ghost-num" id="ghost">01</div>
+                            <div class="kicker"><span class="bar"></span><span id="kicker">SECTION</span></div>
+                            <h1 class="card-title" id="cTitle">제목</h1>
+                            <div class="title-rule"></div>
+                            <div class="card-body" id="cBody"></div>
+                        </article>
+                    </div>
+                    <button class="navbtn next" onclick="app.next()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+                <div class="deckfoot">
+                    <span class="counter" id="counter">1 / 1</span>
+                    <div class="dots" id="dots"></div>
+                </div>
+            </section>
+
+            <!-- Reader -->
+            <section class="view" id="readerView">
+                <div class="reader-scroll" id="readerScroll" onscroll="app.spy()">
+                    <div class="reader-wrap" id="readerWrap"></div>
+                </div>
+                <nav id="toc">
+                    <div class="toc-h">목차</div>
+                    <ul class="toc-list" id="tocList"></ul>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <div id="lb" onclick="app.closeLb()"><button class="close">×</button><img id="lbImg" onclick="event.stopPropagation()" alt=""></div>
+
+    <script>
+    class Deck {
+        constructor() {
+            this.sheets = SLIDES_DATA;
+            this.si = 0; this.ci = 0;
+            this.mode = 'slide';
+            this.layout = 'outline';
+            this.el = id => document.getElementById(id);
+            this.buildNav();
+            this.keys();
+            this.load(0);
+        }
+
+        /* ---------- navigation ---------- */
+        buildNav() {
+            const nav = this.el('nav'); nav.innerHTML = '';
+            this.sheets.forEach((sh, i) => {
+                const sects = sh.sections.filter(s => this.hasContent(s));
+                const item = document.createElement('div');
+                item.className = 'nav-item';
+                item.dataset.i = i;
+                const num = (sh.sheetName.match(/^[\dA-Za-z]+/) || [String(i)])[0].slice(0, 2);
+                item.innerHTML = `
+                    <div class="nav-head" onclick="app.load(${i})">
+                        <span class="nav-num">${num}</span>
+                        <span class="nav-label">${this.clean(sh.sheetName)}</span>
+                        <span class="nav-count">${sects.length}</span>
+                    </div>
+                    <ul class="nav-sub">${sh.sections.map((s, j) =>
+                        this.hasContent(s) ? `<li onclick="app.jump(${i},${j})" data-j="${j}">${this.esc(this.clean(s.title))}</li>` : ''
+                    ).join('')}</ul>`;
+                nav.appendChild(item);
+            });
+        }
+        hasContent(s) { return s.rows && s.rows.length > 0; }
+        clean(t) { const m = (t || '').match(/^\[([^\]]+)\]/); return m ? m[1] : (t || ''); }
+
+        load(i) {
+            this.si = i; this.ci = 0;
+            const sh = this.sheets[i];
+            // first slide = first section with content
+            const firstContent = sh.sections.findIndex(s => this.hasContent(s));
+            this.ci = firstContent < 0 ? 0 : firstContent;
+
+            this.el('crumbSheet').textContent = this.clean(sh.sheetName);
+            document.querySelectorAll('.nav-item').forEach(n => {
+                const on = +n.dataset.i === i;
+                n.classList.toggle('active', on);
+                n.classList.toggle('open', on);
+            });
+
+            const key = sh.sheetName.toLowerCase();
+            this.layout = ['emulator','index','fpga','vivado'].some(k => key.includes(k)) ? 'table' : 'outline';
+            this.syncLayoutBtn();
+
+            this.renderSlide(); this.renderReader();
+            this.el('readerScroll').scrollTop = 0;
+        }
+        loadByName(name) { const i = this.sheets.findIndex(s => this.clean(s.sheetName) === name || s.sheetName === name); if (i >= 0) this.load(i); }
+        jump(i, j) { if (i !== this.si) this.load(i); this.ci = j; this.renderSlide(); if (this.mode === 'reader') this.scrollTo(j); }
+
+        keys() {
+            document.addEventListener('keydown', e => {
+                if (this.mode !== 'slide') return;
+                if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); this.next(); }
+                else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
+                else if (e.key === 'Escape' && this.el('lb').classList.contains('on')) this.closeLb();
+            });
+        }
+
+        contentSections() { return this.sheets[this.si].sections; }
+
+        /* ---------- slide ---------- */
+        renderSlide() {
+            const sh = this.sheets[this.si];
+            const sec = sh.sections[this.ci];
+            const total = sh.sections.length;
+            this.el('counter').textContent = `${this.ci + 1} / ${total}`;
+            this.el('ghost').textContent = String(this.ci + 1).padStart(2, '0');
+            this.el('kicker').textContent = this.clean(sh.sheetName).toUpperCase();
+
+            const card = this.el('card');
+            card.classList.remove('anim'); void card.offsetWidth; card.classList.add('anim');
+
+            this.el('cTitle').innerHTML = this.formatTitle(sec.title);
+            this.el('cBody').innerHTML = this.bodyFor(sec, '이 섹션은 제목 슬라이드입니다.');
+
+            // dots
+            const dots = this.el('dots'); dots.innerHTML = '';
+            for (let k = 0; k < total; k++) {
+                const d = document.createElement('span');
+                d.className = 'dot' + (k === this.ci ? ' on' : '');
+                d.onclick = () => { this.ci = k; this.renderSlide(); };
+                dots.appendChild(d);
+            }
+        }
+        next() {
+            const sh = this.sheets[this.si];
+            if (this.ci < sh.sections.length - 1) { this.ci++; this.renderSlide(); }
+            else if (this.si < this.sheets.length - 1) this.load(this.si + 1);
+        }
+        prev() {
+            if (this.ci > 0) { this.ci--; this.renderSlide(); }
+            else if (this.si > 0) { const p = this.sheets[this.si - 1]; this.load(this.si - 1); this.ci = p.sections.length - 1; this.renderSlide(); }
+        }
+
+        /* ---------- reader ---------- */
+        renderReader() {
+            const sh = this.sheets[this.si];
+            const wrap = this.el('readerWrap'); const toc = this.el('tocList');
+            wrap.innerHTML = ''; toc.innerHTML = '';
+            sh.sections.forEach((sec, j) => {
+                if (!this.hasContent(sec) && !sec.title) return;
+                const card = document.createElement('section');
+                card.className = 'r-card'; card.id = `rs-${j}`;
+                card.innerHTML = `<div class="r-head"><span class="r-idx">${String(j + 1).padStart(2,'0')}</span>
+                    <h2 class="r-title">${this.formatTitle(sec.title)}</h2></div>
+                    <div>${this.bodyFor(sec, '— 구분 —')}</div>`;
+                wrap.appendChild(card);
+                const li = document.createElement('li');
+                li.innerHTML = `<a onclick="app.scrollTo(${j})" id="tl-${j}">${this.esc(this.clean(sec.title))}</a>`;
+                toc.appendChild(li);
+            });
+        }
+        scrollTo(j) { const t = this.el(`rs-${j}`); if (t) { t.scrollIntoView({ behavior: 'smooth' }); this.tocActive(j); } }
+        tocActive(j) { document.querySelectorAll('.toc-list a').forEach(a => a.classList.toggle('on', a.id === `tl-${j}`)); }
+        spy() {
+            const sh = this.sheets[this.si]; let best = 0, min = Infinity;
+            sh.sections.forEach((_, j) => {
+                const el = this.el(`rs-${j}`); if (!el) return;
+                const top = el.getBoundingClientRect().top;
+                const d = Math.abs(top - 120);
+                if (top < window.innerHeight * 0.55 && d < min) { min = d; best = j; }
+            });
+            this.tocActive(best);
+        }
+
+        /* ---------- mode / layout ---------- */
+        setMode(m) {
+            this.mode = m;
+            this.el('mSlide').classList.toggle('on', m === 'slide');
+            this.el('mReader').classList.toggle('on', m === 'reader');
+            this.el('slideView').classList.toggle('on', m === 'slide');
+            this.el('readerView').classList.toggle('on', m === 'reader');
+            if (m === 'reader') this.scrollTo(this.ci);
+        }
+        toggleLayout() { this.layout = this.layout === 'outline' ? 'table' : 'outline'; this.syncLayoutBtn(); this.renderSlide(); this.renderReader(); }
+        syncLayoutBtn() { this.el('layoutBtn').querySelector('span').textContent = this.layout === 'outline' ? '아웃라인' : '테이블'; }
+
+        /* ---------- body dispatcher ---------- */
+        bodyFor(sec, emptyMsg) {
+            if (this.sheets[this.si].sheetName === 'History') return this.renderHistory();
+            if (!this.hasContent(sec)) return `<p class="empty-note">${emptyMsg}</p>`;
+            return this.layout === 'outline' ? this.tree(sec) : this.table(sec);
+        }
+
+        /* ---------- bespoke History page (timeline + nav cards) ---------- */
+        renderHistory() {
+            const sec = this.sheets[this.si].sections[0];
+            const versions = [];
+            const links = []; const seen = new Set();
+            sec.rows.forEach(row => {
+                let date = null, desc = '';
+                row.forEach(cell => {
+                    const v = (cell.val || '').trim();
+                    if (!v) return;
+                    const md = v.match(/^\[([^\]]+)\]\(([^)]+)\.md\)$/);
+                    if (md) { if (!seen.has(md[1])) { seen.add(md[1]); links.push(md[1]); } return; }
+                    const dm = v.match(/^<(.+)>$/);
+                    if (dm) date = dm[1];
+                    else if (date === null && cell.col <= 1) date = v;   // "History" header label
+                    else desc = v;
+                });
+                if (date && /\d/.test(date)) versions.push({ date, desc });
+            });
+
+            let html = '<div class="history">';
+
+            html += '<div class="hist-block">';
+            html += '<div class="hist-label"><span class="hist-ico">🕓</span> 버전 히스토리</div>';
+            html += '<ol class="timeline">';
+            versions.forEach((v, i) => {
+                const last = i === versions.length - 1;
+                html += `<li class="tl-item${last ? ' tl-now' : ''}">
+                    <span class="tl-node"></span>
+                    <span class="tl-date">${this.esc(v.date)}</span>
+                    <span class="tl-desc">${this.esc(v.desc || '—')}</span>
+                    ${last ? '<span class="tl-badge">최신</span>' : ''}
+                </li>`;
+            });
+            html += '</ol></div>';
+
+            html += '<div class="hist-block">';
+            html += '<div class="hist-label"><span class="hist-ico">🗂️</span> 목차 둘러보기</div>';
+            html += '<div class="link-grid">';
+            links.forEach((name, i) => {
+                html += `<a class="link-card" onclick="app.loadByName('${name}');return false;">
+                    <span class="lc-num">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="lc-name">${this.esc(name)}</span>
+                    <span class="lc-arrow">→</span>
+                </a>`;
+            });
+            html += '</div></div>';
+
+            html += '</div>';
+            return html;
+        }
+
+        /* ---------- outline as a real tree ---------- */
+        tree(sec) {
+            const rows = sec.rows;
+            if (!rows || !rows.length) return '<p class="empty-note">내용이 없습니다.</p>';
+            const root = { col: -1, children: [], leaf: false };
+            const stack = [root];
+            let out = '';
+            const flush = () => {};
+
+            rows.forEach(row => {
+                const cells = row.filter(c => (c.val && c.val.trim()) || (c.images && c.images.length));
+                if (!cells.length) { // spacer → mark gap on current top-level group
+                    if (root.children.length) root.children[root.children.length - 1]._gapAfter = true;
+                    return;
+                }
+                const primary = cells[0];
+                const rest = cells.slice(1);
+                const node = { col: primary.col, cell: primary, rest, children: [] };
+                while (stack.length > 1 && stack[stack.length - 1].col >= primary.col) stack.pop();
+                stack[stack.length - 1].children.push(node);
+                stack.push(node);
+            });
+
+            return `<div class="tree">${this.renderNodes(root.children, 0)}</div>`;
+        }
+        renderNodes(nodes, depth) {
+            let html = '';
+            nodes.forEach(n => {
+                const lvl = Math.min(depth, 4);
+                html += `<div class="branch lvl${lvl}">`;
+                html += `<div class="node"><span class="node-mark"><span class="d${Math.min(depth,3)}"></span></span><div class="node-text">`;
+                html += this.fmt(n.cell.val, n.cell.link);
+                if (n.cell.images && n.cell.images.length) html += this.images(n.cell.images);
+                n.rest.forEach(c => {
+                    const v = this.fmt(c.val, c.link);
+                    if (v) html += `<span class="detail">${v}</span>`;
+                    if (c.images && c.images.length) html += this.images(c.images);
+                });
+                html += `</div></div>`;
+                if (n.children.length) html += `<div class="children">${this.renderNodes(n.children, depth + 1)}</div>`;
+                html += `</div>`;
+                if (n._gapAfter) html += '<div class="tree-gap"></div>';
+            });
+            return html;
+        }
+
+        /* ---------- table ---------- */
+        table(sec) {
+            const rows = sec.rows;
+            if (!rows || !rows.length) return '<p class="empty-note">내용이 없습니다.</p>';
+            let min = Infinity, max = -Infinity;
+            rows.forEach(r => r.forEach(c => { if (c.col < min) min = c.col; if (c.col > max) max = c.col; }));
+            if (min === Infinity) { min = 0; max = 0; }
+            let h = '<div class="tbl-wrap"><table class="grid"><thead><tr>';
+            for (let c = min; c <= max; c++) h += `<th>${this.colLetter(c + 1)}</th>`;
+            h += '</tr></thead><tbody>';
+            rows.forEach(r => {
+                h += '<tr>';
+                for (let c = min; c <= max; c++) {
+                    const cell = r.find(x => x.col === c);
+                    if (cell) { h += '<td>' + this.fmt(cell.val, cell.link) + (cell.images && cell.images.length ? this.images(cell.images) : '') + '</td>'; }
+                    else h += '<td></td>';
+                }
+                h += '</tr>';
+            });
+            return h + '</tbody></table></div>';
+        }
+
+        /* ---------- cell formatting ---------- */
+        images(list) {
+            return '<div class="imgs">' + list.map(f => {
+                const cap = f.replace(/\.[a-z]+$/i, '').split('_').slice(-2).join(' ');
+                return `<div class="imgcard" onclick="app.openLb('images/${f}')"><img src="images/${f}" alt="" loading="lazy"><div class="cap">${cap}</div></div>`;
+            }).join('') + '</div>';
+        }
+        formatTitle(t) {
+            const m = (t || '').match(/^\[([^\]]+)\]\(([^)]+)\.md\)$/);
+            if (m) return `<a href="#" class="x-int" onclick="app.loadByName('${m[1]}');return false;">${this.esc(m[1])}</a>`;
+            return this.esc(t || '');
+        }
+        fmt(val, link) {
+            if (!val) return '';
+            val = val.trim();
+            const m = val.match(/^\[([^\]]+)\]\(([^)]+)\.md\)$/);
+            if (m) return `<a href="#" class="x-int" onclick="app.loadByName('${m[1]}');return false;">${this.esc(m[1])}</a>`;
+            const e = this.esc(val);
+            if (link) return `<a href="${link}" target="_blank" rel="noopener" class="x-ext">${e}</a>`;
+            if (/^(ctrl|alt|shift|cmd|win|fn)\s*\+/i.test(val)) return this.shortcut(val);
+            if (this.isCode(val)) return `<div class="code"><button class="copy" onclick="app.copy(this)">복사</button><pre><code>${e}</code></pre></div>`;
+            return e.replace(/&lt;br&gt;/g, '<br>').replace(/\n/g, '<br>');
+        }
+        shortcut(t) {
+            return '<span class="kbd">' + t.split('+').map(k => `<kbd>${this.esc(k.trim())}</kbd>`).join('<span class="plus">+</span>') + '</span>';
+        }
+        isCode(t) {
+            if (t.split('\n').length < 2) return false;
+            const kw = ['module','endmodule','always','input','output','assign','wire','reg','parameter','begin','end','generate','localparam','always_ff','always_comb','posedge','negedge'];
+            return kw.filter(k => t.includes(k)).length >= 2;
+        }
+
+        /* ---------- utils ---------- */
+        esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+        colLetter(n) { let s = '', t = n - 1; while (t >= 0) { s = String.fromCharCode(t % 26 + 65) + s; t = Math.floor(t / 26) - 1; } return s; }
+
+        toggleTheme() { document.body.classList.toggle('light'); this.el('themeIco').textContent = document.body.classList.contains('light') ? '🌙' : '☀️'; }
+        toggleFull() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
+        toggleSidebar() { this.el('sidebar') && document.getElementById('sidebar').classList.toggle('show'); }
+        openLb(src) { this.el('lbImg').src = src; this.el('lb').classList.add('on'); }
+        closeLb() { this.el('lb').classList.remove('on'); }
+        copy(btn) {
+            const code = btn.nextElementSibling.querySelector('code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const o = btn.textContent; btn.textContent = '복사됨!'; btn.style.background = 'var(--a3)'; btn.style.color = '#04140f';
+                setTimeout(() => { btn.textContent = o; btn.style.background = ''; btn.style.color = ''; }, 1400);
+            });
+        }
+    }
+    let app;
+    window.addEventListener('DOMContentLoaded', () => { app = new Deck(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor AI를 이용한 코드 개발</title>
+    <link rel="canonical" href="docs/slides.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; }
+        body {
+            font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+            background: #070a12; color: #f4f6fb; display: grid; place-items: center;
+            overflow: hidden; position: relative; text-align: center;
+        }
+        .aura { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .aura span { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; animation: drift 24s ease-in-out infinite; }
+        .b1 { width: 46vw; height: 46vw; left: -8vw; top: -10vw; background: radial-gradient(circle, #6d8bff, transparent 65%); }
+        .b2 { width: 40vw; height: 40vw; right: -6vw; top: 16vh; background: radial-gradient(circle, #b06bff, transparent 65%); animation-delay: -8s; }
+        .b3 { width: 34vw; height: 34vw; left: 30vw; bottom: -14vw; background: radial-gradient(circle, #34e0d4, transparent 65%); animation-delay: -16s; opacity: .4; }
+        @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(4vw,3vh) scale(1.08); } 66% { transform: translate(-3vw,-2vh) scale(.95); } }
+
+        .panel { position: relative; z-index: 1; padding: 24px; }
+        .badge {
+            display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; font-weight: 700;
+            letter-spacing: .14em; text-transform: uppercase; color: #aeb6c8;
+            padding: 6px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; margin-bottom: 26px;
+        }
+        .badge .dot { width: 7px; height: 7px; border-radius: 50%;
+            background: linear-gradient(120deg, #6d8bff, #b06bff); box-shadow: 0 0 10px #b06bff; }
+        h1 {
+            font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800; line-height: 1.18; letter-spacing: -.02em;
+            background: linear-gradient(120deg, #6d8bff 0%, #b06bff 55%, #34e0d4 120%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .sub { margin-top: 14px; color: #aeb6c8; font-size: clamp(.95rem, 2.5vw, 1.15rem); font-weight: 500; }
+        .launch {
+            display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; cursor: pointer;
+            font-family: inherit; font-weight: 700; font-size: 1rem; color: #fff; text-decoration: none;
+            padding: 14px 28px; border: 0; border-radius: 14px;
+            background: linear-gradient(120deg, #6d8bff 0%, #b06bff 55%, #34e0d4 120%);
+            box-shadow: 0 16px 40px -12px rgba(109,139,255,.6); transition: transform .18s, box-shadow .18s;
+        }
+        .launch:hover { transform: translateY(-2px); box-shadow: 0 22px 50px -12px rgba(176,107,255,.7); }
+        .hint { margin-top: 18px; font-size: .8rem; color: #6b7488; }
+    </style>
+</head>
+<body>
+    <div class="aura"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+    <div class="panel">
+        <span class="badge"><span class="dot"></span> Cursor AI Workshop</span>
+        <h1>커서 AI로<br>코드 개발하기</h1>
+        <p class="sub">RTL · FPGA · Emulator 실무 가이드 프레젠테이션</p>
+        <a class="launch" href="docs/slides.html">슬라이드 열기 <span>→</span></a>
+        <p class="hint">버튼을 클릭하면 프레젠테이션이 시작됩니다.</p>
+    </div>
+</body>
+</html>

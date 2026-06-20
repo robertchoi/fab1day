@@ -1,0 +1,270 @@
+{
+  "0.AI": [
+    {
+      "row": 118,
+      "col": 3,
+      "filename": "0.AI_img_1.png"
+    },
+    {
+      "row": 128,
+      "col": 3,
+      "filename": "0.AI_img_2.png"
+    },
+    {
+      "row": 132,
+      "col": 6,
+      "filename": "0.AI_img_3.png"
+    },
+    {
+      "row": 140,
+      "col": 2,
+      "filename": "0.AI_img_4.png"
+    },
+    {
+      "row": 92,
+      "col": 13,
+      "filename": "0.AI_img_5.png"
+    }
+  ],
+  "1.커서AI": [
+    {
+      "row": 34,
+      "col": 13,
+      "filename": "1.커서AI_img_1.png"
+    },
+    {
+      "row": 36,
+      "col": 2,
+      "filename": "1.커서AI_img_2.png"
+    },
+    {
+      "row": 59,
+      "col": 13,
+      "filename": "1.커서AI_img_3.png"
+    },
+    {
+      "row": 82,
+      "col": 12,
+      "filename": "1.커서AI_img_4.png"
+    },
+    {
+      "row": 107,
+      "col": 2,
+      "filename": "1.커서AI_img_5.png"
+    },
+    {
+      "row": 152,
+      "col": 3,
+      "filename": "1.커서AI_img_6.png"
+    },
+    {
+      "row": 113,
+      "col": 13,
+      "filename": "1.커서AI_img_7.png"
+    },
+    {
+      "row": 35,
+      "col": 25,
+      "filename": "1.커서AI_img_8.png"
+    },
+    {
+      "row": 60,
+      "col": 25,
+      "filename": "1.커서AI_img_9.png"
+    },
+    {
+      "row": 144,
+      "col": 13,
+      "filename": "1.커서AI_img_10.png"
+    },
+    {
+      "row": 36,
+      "col": 7,
+      "filename": "1.커서AI_img_11.png"
+    }
+  ],
+  "2.사용": [
+    {
+      "row": 3,
+      "col": 11,
+      "filename": "2.사용_img_1.png"
+    }
+  ],
+  "1부.RTL": [
+    {
+      "row": 63,
+      "col": 1,
+      "filename": "1부.RTL_img_1.png"
+    },
+    {
+      "row": 64,
+      "col": 8,
+      "filename": "1부.RTL_img_2.png"
+    },
+    {
+      "row": 63,
+      "col": 13,
+      "filename": "1부.RTL_img_3.png"
+    }
+  ],
+  "1부.커서활용": [
+    {
+      "row": 12,
+      "col": 12,
+      "filename": "1부.커서활용_img_1.png"
+    },
+    {
+      "row": 31,
+      "col": 2,
+      "filename": "1부.커서활용_img_2.png"
+    },
+    {
+      "row": 56,
+      "col": 2,
+      "filename": "1부.커서활용_img_3.png"
+    },
+    {
+      "row": 80,
+      "col": 2,
+      "filename": "1부.커서활용_img_4.png"
+    },
+    {
+      "row": 99,
+      "col": 2,
+      "filename": "1부.커서활용_img_5.png"
+    },
+    {
+      "row": 99,
+      "col": 7,
+      "filename": "1부.커서활용_img_6.png"
+    },
+    {
+      "row": 131,
+      "col": 2,
+      "filename": "1부.커서활용_img_7.png"
+    },
+    {
+      "row": 154,
+      "col": 2,
+      "filename": "1부.커서활용_img_8.png"
+    }
+  ],
+  "2부.FPGA": [
+    {
+      "row": 18,
+      "col": 10,
+      "filename": "2부.FPGA_img_1.png"
+    },
+    {
+      "row": 18,
+      "col": 16,
+      "filename": "2부.FPGA_img_2.png"
+    },
+    {
+      "row": 33,
+      "col": 10,
+      "filename": "2부.FPGA_img_3.png"
+    },
+    {
+      "row": 33,
+      "col": 20,
+      "filename": "2부.FPGA_img_4.png"
+    },
+    {
+      "row": 49,
+      "col": 5,
+      "filename": "2부.FPGA_img_5.png"
+    },
+    {
+      "row": 63,
+      "col": 5,
+      "filename": "2부.FPGA_img_6.png"
+    },
+    {
+      "row": 49,
+      "col": 8,
+      "filename": "2부.FPGA_img_7.png"
+    }
+  ],
+  "2부.Vivado": [
+    {
+      "row": 7,
+      "col": 3,
+      "filename": "2부.Vivado_img_1.png"
+    },
+    {
+      "row": 21,
+      "col": 2,
+      "filename": "2부.Vivado_img_2.png"
+    },
+    {
+      "row": 35,
+      "col": 3,
+      "filename": "2부.Vivado_img_3.png"
+    },
+    {
+      "row": 48,
+      "col": 2,
+      "filename": "2부.Vivado_img_4.png"
+    },
+    {
+      "row": 61,
+      "col": 3,
+      "filename": "2부.Vivado_img_5.png"
+    },
+    {
+      "row": 77,
+      "col": 2,
+      "filename": "2부.Vivado_img_6.png"
+    },
+    {
+      "row": 91,
+      "col": 3,
+      "filename": "2부.Vivado_img_7.png"
+    },
+    {
+      "row": 107,
+      "col": 3,
+      "filename": "2부.Vivado_img_8.png"
+    },
+    {
+      "row": 149,
+      "col": 2,
+      "filename": "2부.Vivado_img_9.png"
+    },
+    {
+      "row": 149,
+      "col": 11,
+      "filename": "2부.Vivado_img_10.png"
+    },
+    {
+      "row": 178,
+      "col": 2,
+      "filename": "2부.Vivado_img_11.png"
+    }
+  ],
+  "9.단축키": [
+    {
+      "row": 10,
+      "col": 1,
+      "filename": "9.단축키_img_1.png"
+    },
+    {
+      "row": 10,
+      "col": 10,
+      "filename": "9.단축키_img_2.png"
+    },
+    {
+      "row": 58,
+      "col": 1,
+      "filename": "9.단축키_img_3.png"
+    }
+  ],
+  "z.Index": [
+    {
+      "row": 22,
+      "col": 0,
+      "filename": "z.Index_img_1.png"
+    }
+  ]
+}
